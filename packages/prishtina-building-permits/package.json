@@ -19,7 +19,7 @@
     "@workspace/ui": "workspace:*",
     "@workspace/utils": "workspace:*",
     "leaflet": "^1.9.4",
-    "lucide-react": "^0.575.0"
+    "lucide-react": "^1.85.0"
   },
   "peerDependencies": {
     "@tanstack/react-query": "^5.90.12",

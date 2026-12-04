@@ -18,7 +18,7 @@
     "@kosovatools/data": "file:../../data/packages/data",
     "@workspace/ui": "workspace:*",
     "@workspace/utils": "workspace:*",
-    "lucide-react": "^0.575.0"
+    "lucide-react": "^1.85.0"
   },
   "peerDependencies": {
     "@tanstack/react-query": "^5.90.12",
