@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@kosovatools/data": "file:../../data/packages/data",
-    "@tanstack/react-virtual": "^3.13.18",
+    "@tanstack/react-virtual": "^3.14.31",
     "@workspace/ui": "workspace:*",
     "@workspace/utils": "workspace:*"
   },
@@ -26,15 +26,15 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@tanstack/react-query": "5.90.21",
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.7",
+    "@tanstack/react-query": "5.108.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "eslint": "^9.39.5",
-    "react": "19.2.9",
-    "react-dom": "19.2.9",
-    "typescript": "^5.9.3"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^6.0.3"
   },
   "license": "AGPL-3.0-only"
 }

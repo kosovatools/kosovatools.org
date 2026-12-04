@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { Github } from "lucide-react";
 import { Geist } from "next/font/google";
 import Script from "next/script";
 
@@ -10,6 +9,7 @@ import "@workspace/ui/globals.css";
 import { GITHUB_REPO_URL } from "@/constants/links";
 import { Providers } from "@/components/providers";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { GithubIcon } from "@/components/github-icon";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kosovatools.org"),
@@ -147,11 +147,12 @@ export default function RootLayout({
                 <div className="flex items-center gap-2 text-xs sm:text-sm">
                   <a
                     className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-medium transition hover:bg-white/10 hover:text-primary backdrop-blur-sm"
+                    aria-label="GitHub"
                     href={GITHUB_REPO_URL}
                     rel="noreferrer"
                     target="_blank"
                   >
-                    <Github aria-hidden className="h-4 w-4" />
+                    <GithubIcon className="h-4 w-4" />
                     <span className="hidden sm:inline">GitHub</span>
                   </a>
                   <ThemeToggle />

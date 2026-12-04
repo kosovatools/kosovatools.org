@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Github } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@workspace/ui/components/button";
 import {
   Card,
@@ -11,6 +11,7 @@ import {
 import { GITHUB_NEW_ISSUE_URL, GITHUB_REPO_URL } from "@/constants/links";
 import { tools, type ToolCard } from "@/constants/tools";
 import { Hero } from "@/components/hero";
+import { GithubIcon } from "@/components/github-icon";
 
 export const metadata: Metadata = {
   title: "Vegla qytetare për të dhëna, tregti dhe financa në Kosovë",
@@ -90,7 +91,7 @@ export default function Page() {
               className="h-12 px-8 text-base backdrop-blur-sm bg-background/50 w-full sm:w-auto"
             >
               <a href={GITHUB_REPO_URL} rel="noreferrer" target="_blank">
-                <Github className="mr-2 h-4 w-4" />
+                <GithubIcon className="mr-2 h-4 w-4" />
                 Kontribo në GitHub
               </a>
             </Button>

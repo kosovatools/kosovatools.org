@@ -2,15 +2,14 @@
 
 import type { ReactNode } from "react";
 
-import type { ColumnDef } from "@tanstack/react-table";
 import { Filter, X } from "lucide-react";
 
 import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
-import type { CustomsTreeNode } from "@kosovatools/data";
 
 import { ExpandIcon } from "../expand-icon";
 import { highlightPrefix } from "../highlighting";
+import type { CustomsColumnDef } from "../virtualized-tree-table";
 import { formatDate, formatPercent, isFiniteNumber } from "@workspace/utils";
 
 type ColumnFactoryParams = {
@@ -39,7 +38,7 @@ export function createCustomsColumns({
   onToggleCodeFilter,
   isDescFilterOpen,
   onToggleDescFilter,
-}: ColumnFactoryParams): ColumnDef<CustomsTreeNode>[] {
+}: ColumnFactoryParams): CustomsColumnDef[] {
   return [
     {
       header: () => {

@@ -21,12 +21,12 @@
     "react": "^19.2.0"
   },
   "devDependencies": {
-    "@types/react": "19.2.18",
+    "@types/react": "19.3.3",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "eslint": "^9.39.5",
-    "react": "19.2.9",
-    "typescript": "^5.9.3"
+    "react": "19.3.1",
+    "typescript": "^6.0.3"
   },
   "license": "AGPL-3.0-only"
 }

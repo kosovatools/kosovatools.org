@@ -3,10 +3,12 @@
 import { useEffect, useRef } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
+  columnVisibilityFeature,
+  createExpandedRowModel,
   flexRender,
-  getCoreRowModel,
-  getExpandedRowModel,
-  useReactTable,
+  rowExpandingFeature,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -14,8 +16,16 @@ import { Skeleton } from "@workspace/ui/components/skeleton";
 import { cn } from "@workspace/ui/lib/utils";
 import type { CustomsTreeNode } from "@kosovatools/data";
 
+const features = tableFeatures({
+  rowExpandingFeature,
+  expandedRowModel: createExpandedRowModel(),
+  columnVisibilityFeature,
+});
+
+export type CustomsColumnDef = ColumnDef<typeof features, CustomsTreeNode>;
+
 type VirtualizedTreeTableProps = {
-  columns: ColumnDef<CustomsTreeNode, unknown>[];
+  columns: CustomsColumnDef[];
   data: CustomsTreeNode[];
   loading: boolean;
   autoExpandAll?: boolean;
@@ -74,25 +84,25 @@ export function VirtualizedTreeTable({
 }: VirtualizedTreeTableProps) {
   "use no memo";
 
-  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table v8 mutates its instance, so this component opts out of compiler memoization.
-  const table = useReactTable<CustomsTreeNode>({
+  const table = useTable({
+    features,
     data,
     columns,
     getRowId: (row) => String(row.code),
     getSubRows: (row) => row.subRows ?? [],
-    getCoreRowModel: getCoreRowModel(),
-    getExpandedRowModel: getExpandedRowModel(),
+    autoResetExpanded: false,
   });
 
+  const { toggleAllRowsExpanded } = table;
   useEffect(() => {
-    if (autoExpandAll) table.toggleAllRowsExpanded(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, autoExpandAll]);
+    if (autoExpandAll) toggleAllRowsExpanded(true);
+  }, [data, autoExpandAll, toggleAllRowsExpanded]);
 
   const parentRef = useRef<HTMLDivElement | null>(null);
   const rows = table.getRowModel().rows;
   const rowCount = loading ? SKELETON_ROW_COUNT : rows.length;
 
+  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Virtual mutates its instances, so this component opts out of compiler memoization.
   const rowVirtualizer = useVirtualizer({
     count: rowCount,
     getScrollElement: () => parentRef.current,

@@ -1,5 +1,5 @@
-import exciseTableConfig from "../config/excise-table.json" assert { type: "json" };
-import annualFeesConfig from "../config/annual-fees.json" assert { type: "json" };
+import exciseTableConfig from "../config/excise-table.json" with { type: "json" };
+import annualFeesConfig from "../config/annual-fees.json" with { type: "json" };
 
 export interface ExciseRate {
   maxAge: number | null;
