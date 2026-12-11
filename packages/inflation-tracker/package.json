@@ -18,7 +18,7 @@
     "@kosovatools/data": "file:../../data/packages/data",
     "@workspace/ui": "workspace:*",
     "@workspace/utils": "workspace:*",
-    "lucide-react": "^1.85.0",
+    "lucide-react": "^1.89.0",
     "react-is": "19.3.1",
     "recharts": "3.11.3"
   },
@@ -27,9 +27,9 @@
     "@types/react-dom": "19.3.0",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
-    "eslint": "^9.39.5",
+    "eslint": "^10.16.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   }
 }

@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@kosovatools/data": "file:../../data/packages/data",
-    "@next/bundle-analyzer": "16.5.0",
-    "@tanstack/react-query": "5.108.4",
+    "@next/bundle-analyzer": "16.5.1",
+    "@tanstack/react-query": "5.108.7",
     "@workspace/atk-faq": "workspace:*",
     "@workspace/aviation-stats": "workspace:*",
     "@workspace/car-import-taxes": "workspace:*",
@@ -34,8 +34,8 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "chroma-js": "^3.3.0",
     "d3-scale": "^4.0.3",
-    "lucide-react": "^1.85.0",
-    "next": "16.5.0",
+    "lucide-react": "^1.89.0",
+    "next": "16.5.1",
     "next-themes": "^0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -50,8 +50,8 @@
     "@types/react-dom": "19.3.0",
     "@workspace/eslint-config": "workspace:^",
     "@workspace/typescript-config": "workspace:*",
-    "eslint": "^9.39.5",
-    "typescript": "^6.0.3"
+    "eslint": "^10.16.0",
+    "typescript": "^7.0.2"
   },
   "license": "AGPL-3.0-only"
 }
